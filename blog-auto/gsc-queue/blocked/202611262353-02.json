@@ -40,5 +40,6 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "blocked_reason": "2026-11-30 : tâche convertie en refresh de /blogs/guides/acheter-appartement-travaux-budget-aides (anti-cannibalisation, l'article couvre déjà l'estimation du budget travaux). Publication impossible : le réseau de la session refuse tous les domaines externes (service-public.gouv.fr, france-renov.gouv.fr, economie.gouv.fr, legifrance.gouv.fr, anil.org, ecologie.gouv.fr, api.indexnow.org : ENOTFOUND). Aucune donnée chiffrée ni lien externe ne peut être vérifié, gate des 3 liens externes non tenable. Autoriser ces domaines dans la politique réseau puis remettre la tâche dans la file."
 }
