@@ -1,0 +1,35 @@
+{
+  "type": "new",
+  "target_query": "devis rénovation appartement",
+  "cluster": [
+    {
+      "q": "devis rénovation appartement",
+      "imp": 88,
+      "pos": 24.8
+    },
+    {
+      "q": "prix rénovation appartement",
+      "imp": 67,
+      "pos": 25.5
+    },
+    {
+      "q": "budget renovation appartement",
+      "imp": 59,
+      "pos": 35.6
+    },
+    {
+      "q": "prix renovation appartement",
+      "imp": 56,
+      "pos": 21.0
+    }
+  ],
+  "related_ranking_urls": [
+    "https://score-immo.fr/blogs/guides/acheter-appartement-travaux-budget-aides"
+  ],
+  "score": 270,
+  "site": "score-immo",
+  "language": "fr",
+  "content_dir": "src/content/articles",
+  "generated": "202611262353",
+  "blocked_reason": "2026-12-01 : même intention que 202611262353-02 (devis/prix/budget rénovation appartement), à convertir en refresh de /blogs/guides/acheter-appartement-travaux-budget-aides (anti-cannibalisation). Publication impossible : le réseau de la session refuse toujours les domaines externes (france-renov.gouv.fr, service-public.gouv.fr, anil.org, api.indexnow.org : ENOTFOUND / curl 000). WebSearch ne renvoie que des sites commerciaux, aucune source d'autorité ne peut être vérifiée comme accessible, donc le gate des 3 liens externes ne peut pas être tenu. Autoriser ces domaines dans la politique réseau puis remettre la tâche dans la file."
+}
