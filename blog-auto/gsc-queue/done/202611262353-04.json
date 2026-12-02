@@ -40,5 +40,9 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "type_original": "new",
+  "done_at": "2026-12-02",
+  "result_url": "https://score-immo.fr/blogs/guides/etude-de-sol-g1-obligatoire-achat-terrain",
+  "note": "Converti en refresh (anti-cannibalisation) : article existant etude-de-sol-g1-obligatoire-achat-terrain."
 }
