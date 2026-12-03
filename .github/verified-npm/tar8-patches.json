@@ -1,0 +1,123 @@
+[
+  {
+    "file": "node_modules/pacote/lib/fetcher.js",
+    "before_sha256": "97dbf9a402ad3329c517aa35928da4c115a2e3a77b51f513729a8e253ee1144a",
+    "after_sha256": "31ca933093620fb6bf931fb2dd5f433aed831c5c37c8613e88b024b674da9fb0",
+    "changes": [
+      {
+        "before": "const { basename, dirname } = require('node:path')",
+        "after": "const { basename, dirname, join } = require('node:path')"
+      },
+      {
+        "before": "const { rm, mkdir } = require('node:fs/promises')",
+        "after": "const { rm, mkdir } = require('node:fs/promises')\nconst { mkdtempSync, createWriteStream } = require('node:fs')\nconst { pipeline } = require('node:stream/promises')\nconst { tmpdir } = require('node:os')"
+      },
+      {
+        "before": "  #extract (dest, tarball) {\n    const extractor = tar.x(this.#tarxOptions({ cwd: dest }))\n    const p = new Promise((resolve, reject) => {\n      extractor.on('end', () => {\n        resolve({\n          resolved: this.resolved,\n          integrity: this.integrity && String(this.integrity),\n          from: this.from,\n        })\n      })\n\n      extractor.on('error', er => {\n        log.warn('tar', er.message)\n        log.silly('tar', er)\n        reject(er)\n      })\n\n      tarball.on('error', er => reject(er))\n    })\n\n    tarball.pipe(extractor)\n    return p\n  }\n",
+        "after": "  async #extract (dest, tarball) {\n    const temporary = mkdtempSync(join(tmpdir(), 'pacote-tar8-'))\n    try {\n      const file = join(temporary, 'package.tgz')\n      // tar8 may stop at TAR's end marker before the input stream has ended.\n      // Finish the integrity-checked stream before extracting any package files.\n      await pipeline(tarball, createWriteStream(file, { flags: 'wx', mode: 0o600 }))\n      await tar.x({ ...this.#tarxOptions({ cwd: dest }), file })\n      return {\n        resolved: this.resolved,\n        integrity: this.integrity && String(this.integrity),\n        from: this.from,\n      }\n    } catch (er) {\n      log.warn('tar', er.message)\n      log.silly('tar', er)\n      throw er\n    } finally {\n      await rm(temporary, { recursive: true, force: true })\n    }\n  }\n"
+      }
+    ]
+  },
+  {
+    "file": "node_modules/pacote/lib/dir.js",
+    "before_sha256": "185f5bc3ec548b1a6adfe963e4ed2275159e3654b6ca0d136a45671bf642c0df",
+    "after_sha256": "715b98771b3bbe45d9fd22cd3fc2ae13175a08ab144c298935b992ed0c9fd49f",
+    "changes": [
+      {
+        "before": "const tar = require('tar')",
+        "after": "const tar = require('tar')\nconst { Readable } = require('node:stream')"
+      },
+      {
+        "before": ".then(files => tar.c(tarCreateOptions(this.package), files)",
+        "after": ".then(files => Readable.fromWeb(tar.c(tarCreateOptions(this.package), files))"
+      }
+    ]
+  },
+  {
+    "file": "lib/utils/tar.js",
+    "before_sha256": "6d53ea7bf72553d9b96ab41eb2cbe7f2012ad786798f9f850dde9a1618e74fff",
+    "after_sha256": "a4b5162daf02eaf842471d332061883dd50d0ea4e8f89525adc20745a9904ca7",
+    "changes": [
+      {
+        "before": "  const stream = tar.t({",
+        "after": "  tar.listSync({\n    input: tarball,"
+      },
+      {
+        "before": "  stream.end(tarball)\n",
+        "after": ""
+      }
+    ]
+  },
+  {
+    "file": "node_modules/libnpmdiff/lib/tarball.js",
+    "before_sha256": "ff15dbdd5bacdeff5500c6ef220808958e59a04af45e39d584c21743a53b9ea0",
+    "after_sha256": "b62f7328785cebec178f3e7f88ad12f74da2e16ed85ec59880f01f492e7c2a1f",
+    "changes": [
+      {
+        "before": "    .then(files =>\n      tar.c(tarCreateOptions(manifest), files).concat()\n    )",
+        "after": "    .then(async files =>\n      Buffer.from(await new Response(tar.c(tarCreateOptions(manifest), files)).arrayBuffer())\n    )"
+      }
+    ]
+  },
+  {
+    "file": "node_modules/libnpmdiff/lib/untar.js",
+    "before_sha256": "945beeab5e36f3f0097570fb52767e51b1dd0fb5b214c32ac3028f71ea37a9f2",
+    "after_sha256": "85ca29fc1bc27b7e5816ee61392105f8d151b15fa8a06dcbaa74431f99a3d5d0",
+    "changes": [
+      {
+        "before": "const untar = ({ files, refs }, { filterFiles, item, prefix }) => {\n  tar.list({",
+        "after": "const untar = async ({ files, refs }, { filterFiles, item, prefix }) => {\n  await tar.list({\n    input: item,"
+      },
+      {
+        "before": "    filter: (path, entry) => {",
+        "after": "    onEntry: async entry => {\n      const path = entry.path"
+      },
+      {
+        "before": "          content = entry.concat()",
+        "after": "          content = Buffer.from(await entry.bytes())"
+      },
+      {
+        "before": "  })\n    .on('error', /* istanbul ignore next */ e => {\n      throw e\n    })\n    .end(item)",
+        "after": "  })"
+      },
+      {
+        "before": "    untar({",
+        "after": "    await untar({"
+      }
+    ]
+  },
+  {
+    "file": "lib/commands/stage/download.js",
+    "before_sha256": "2db24308b3221cb1a0260c654961727c648c4490d8910c0c10c1f4c24e0546c5",
+    "after_sha256": "34e81d5680ada9676e118dd341cf8d1878315aa3d4352681b3d061d8e6a9bee2",
+    "changes": [
+      {
+        "before": "    const stream = tar.t({",
+        "after": "    tar.listSync({\n      input: tarballData,"
+      },
+      {
+        "before": "          const chunks = []\n          entry.on('data', c => chunks.push(c))\n          entry.on('end', () => {\n            manifestJson = JSON.parse(Buffer.concat(chunks).toString())\n          })",
+        "after": "          manifestJson = JSON.parse(new TextDecoder().decode(entry.bytes()))"
+      },
+      {
+        "before": " else {\n          entry.resume()\n        }",
+        "after": ""
+      },
+      {
+        "before": "    // node-tar uses Minipass which processes synchronously on .end()\n    stream.end(tarballData)\n",
+        "after": ""
+      }
+    ]
+  },
+  {
+    "file": "node_modules/node-gyp/lib/install.js",
+    "before_sha256": "f0a0017fec48692a8eb8922b6eaff8d12f4a4eb1af4e42f23efa3e8797dff2c3",
+    "after_sha256": "da3c7af7f23c01195ce7f93d34658a34857248531d46827076b30e00f7f19442",
+    "changes": [
+      {
+        "before": "            await pipeline(\n              res.body,\n              // content checksum\n              new ShaSum((_, checksum) => {\n                const filename = path.basename(release.tarballUrl).trim()\n                contentShasums[filename] = checksum\n                log.verbose('content checksum', filename, checksum)\n              }),\n              tar.extract({\n                strip: 1,\n                cwd: tarExtractDir,\n                filter: isValid,\n                onwarn\n              })\n            )",
+        "after": "            const downloadDir = await fs.mkdtemp(path.join(os.tmpdir(), 'node-gyp-download-'))\n            try {\n              const file = path.join(downloadDir, 'headers.tgz')\n              // Consume the complete download so SHA validation includes its tail.\n              await pipeline(\n                res.body,\n                new ShaSum((_, checksum) => {\n                  const filename = path.basename(release.tarballUrl).trim()\n                  contentShasums[filename] = checksum\n                  log.verbose('content checksum', filename, checksum)\n                }),\n                createWriteStream(file)\n              )\n              await tar.extract({\n                file,\n                strip: 1,\n                cwd: tarExtractDir,\n                filter: isValid,\n                onwarn\n              })\n            } finally {\n              await fs.rm(downloadDir, { recursive: true, force: true })\n            }"
+      }
+    ]
+  }
+]
