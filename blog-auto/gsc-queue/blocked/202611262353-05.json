@@ -46,5 +46,6 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "blocked_reason": "2026-12-03 : tâche convertie en refresh de /blogs/villes/prix-immobilier-bordeaux-quartiers-tendances (anti-cannibalisation, l'article existe déjà ; le volet Lille relève de /blogs/villes/prix-immobilier-lille-metropole-sous-cotee). Publication impossible : le réseau de la session refuse toujours les domaines externes (notaires.fr, insee.fr, aurba.org, data.gouv.fr, service-public.gouv.fr, edito.seloger.com, api.indexnow.org : ENOTFOUND / curl 000). WebSearch ne donne que des résumés, aucune source d'autorité ne peut être vérifiée comme accessible, donc le gate des 3 liens externes et le sourçage des chiffres ne peuvent pas être tenus. Autoriser ces domaines dans la politique réseau puis remettre la tâche dans la file."
 }
