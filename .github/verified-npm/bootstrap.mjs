@@ -11,10 +11,11 @@ import {createHash, X509Certificate, randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {migrateTar8} from './tar8-migration.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const compromised=new Set(['7dd78d5f4f13459a83dff9abbba62edbaf6f2d102bf257fd712f4d9f2746ed8d','f2edaaff3d9b701fb4d14c9f285f8c0bad90fc3bcc1fa07d47f4718edaba34a5','d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4','86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b']);
-const UPGRADES=['minimatch','glob','path-scurry','@isaacs/nonrecursive-glob-match'];
+const UPGRADES=['minimatch','glob','path-scurry','@isaacs/nonrecursive-glob-match','tar'];
 const digest=(bytes,algorithm='sha256',encoding='hex')=>createHash(algorithm).update(bytes).digest(encoding);
 
 export function verifyArchive(item,bytes){
@@ -161,6 +162,7 @@ export async function main(){
     if(result.status!==0)throw Error('Cannot extract verified official archive');
     await fs.unlink(file);
    }
+   await migrateTar8(stage);
    await verifyInstalled(stage,manifest);await fs.writeFile(path.join(stage,'manifest.sha256'),digest(raw)+'\n');await fs.rename(stage,target);
   }finally{await fs.rm(stage,{recursive:true,force:true});}
  }
@@ -174,8 +176,10 @@ export async function main(){
   const source='#!/usr/bin/env node\nconst r=require("node:child_process").spawnSync(process.execPath,['+JSON.stringify(entry)+',...process.argv.slice(2)],{stdio:"inherit",env:process.env});if(r.error)throw r.error;process.exit(r.status??1);\n';
   await writeAtomic(path.join(bin,command),source,0o755);
  }
+ const contracts=spawnSync(process.execPath,['--test',path.join(here,'tar8-checks.mjs')],{encoding:'utf8',env:{...process.env,VERIFIED_NPM_ROOT:target},timeout:120000,maxBuffer:4*1024*1024});
+ if(contracts.status!==0){console.error(contracts.stdout,contracts.stderr);throw Error('npm tar8 consumer contracts failed');}
  if(process.env.GITHUB_PATH)await fs.appendFile(process.env.GITHUB_PATH,bin+'\n');
- const report={at:new Date().toISOString(),node:process.versions.node,npm:'11.21.1',overlay:{'ip-address':'10.7.4',undici:'6.29.1'},upgrades:Object.fromEntries(manifest.bundled_upgrades.map(x=>[x.name,x.version])),manifest_sha256:digest(raw),cli_sha256:digest(await fs.readFile(cli)),audit,bin};
+ const report={tar8_consumer_contracts:true,at:new Date().toISOString(),node:process.versions.node,npm:'11.21.1',overlay:{'ip-address':'10.7.4',undici:'6.29.1'},upgrades:Object.fromEntries(manifest.bundled_upgrades.map(x=>[x.name,x.version])),manifest_sha256:digest(raw),cli_sha256:digest(await fs.readFile(cli)),audit,bin};
  await writeAtomic(path.join(target,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));return report;
 }
 
