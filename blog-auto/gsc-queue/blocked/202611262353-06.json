@@ -1,0 +1,30 @@
+{
+  "type": "new",
+  "target_query": "étude géotechnique",
+  "cluster": [
+    {
+      "q": "étude géotechnique",
+      "imp": 80,
+      "pos": 42.1
+    },
+    {
+      "q": "étude géotechnique g1",
+      "imp": 34,
+      "pos": 45.6
+    },
+    {
+      "q": "étude g1 obligatoire",
+      "imp": 25,
+      "pos": 49.7
+    }
+  ],
+  "related_ranking_urls": [
+    "https://score-immo.fr/blogs/guides/etude-de-sol-g1-obligatoire-achat-terrain"
+  ],
+  "score": 139,
+  "site": "score-immo",
+  "language": "fr",
+  "content_dir": "src/content/articles",
+  "generated": "202611262353",
+  "blocked_reason": "2026-12-04 : tâche à convertir en refresh de /blogs/guides/etude-de-sol-g1-obligatoire-achat-terrain (anti-cannibalisation : l'article couvre déjà l'étude géotechnique G1 et son caractère obligatoire, rafraîchi le 02/12). Publication impossible : le réseau de la session refuse toujours les domaines externes (legifrance.gouv.fr, georisques.gouv.fr : proxy 403 / ENOTFOUND). Aucune source d'autorité ne peut être vérifiée comme accessible, donc le gate des 3 liens externes et le sourçage des chiffres ne peuvent pas être tenus. Autoriser ces domaines dans la politique réseau puis remettre la tâche dans la file."
+}
