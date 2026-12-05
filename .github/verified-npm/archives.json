@@ -35,9 +35,9 @@
     {
       "name": "minimatch",
       "from": "10.2.5",
-      "version": "11.0.9",
-      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q=="
+      "version": "11.0.10",
+      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw=="
     },
     {
       "name": "glob",
@@ -68,6 +68,6 @@
       "integrity": "sha512-0QsCa04wk0hddEWM4hSNMtgewhgvFTW+KzMKJzsSIGO2/snEWyaD9s72p9Is8SXHvbd6sxjInzzT39/yxOWTTw=="
     }
   ],
-  "dependency_tree_sha256": "c0e04104ef5a4d09408ea34d43a7c039844f5c77a7b05ed29a1e0fdf7ce4de76",
+  "dependency_tree_sha256": "08e1b5376839955990e003b4aa0133694cb51f4d8d88ca4ed9ea5f1e4481a320",
   "accepted_advisories": []
 }
