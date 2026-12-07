@@ -1,5 +1,5 @@
 {
-  "type": "new",
+  "type": "refresh",
   "target_query": "rénovation complète appartement",
   "cluster": [
     {
@@ -30,5 +30,9 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "type_original": "new",
+  "done_at": "2026-12-07",
+  "result_url": "https://score-immo.fr/blogs/guides/acheter-appartement-travaux-budget-aides",
+  "note": "Converti en refresh (anti-cannibalisation) : article existant acheter-appartement-travaux-budget-aides. Ajout des sections coût d'une rénovation complète (SDES 2024) et étapes du projet, 3 FAQ ; couvre aussi les intentions des tâches bloquées 02 et 03."
 }
