@@ -23,5 +23,8 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "done_at": "2026-12-08",
+  "result_url": "https://score-immo.fr/blogs/guides/diagnostic-assainissement-non-collectif-achat",
+  "note": "Refresh : ajout des sections prix du diagnostic (enquête nationale SPANC 2017, exemple Tulle Agglo 2024) et diagnostic assainissement collectif (justice.fr, service-public F10798), 3 FAQ ; remplacement de deux liens sources morts (service-public F31883, ecologie.gouv.fr). Lien entrant ajouté depuis vices-caches ; le lien depuis le guide DDT existe déjà via curated-internal-links."
 }
