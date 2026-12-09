@@ -1,0 +1,33 @@
+{
+  "type": "refresh",
+  "target_query": "syndic bénévole comment faire",
+  "cluster": [
+    {
+      "q": "syndic bénévole comment faire",
+      "imp": 68,
+      "pos": 31.8
+    },
+    {
+      "q": "contrat de syndic bénévole",
+      "imp": 24,
+      "pos": 37.0
+    },
+    {
+      "q": "contrat de syndic bénévole modèle",
+      "imp": 23,
+      "pos": 34.5
+    }
+  ],
+  "related_ranking_urls": [
+    "https://score-immo.fr/blogs/guides/syndic-benevole-avantages-limites-conditions-legales"
+  ],
+  "score": 115,
+  "site": "score-immo",
+  "language": "fr",
+  "content_dir": "src/content/articles",
+  "generated": "202611262353",
+  "target_slug": "syndic-benevole-avantages-limites-conditions-legales",
+  "done_at": "2026-12-09",
+  "result_url": "https://score-immo.fr/blogs/guides/syndic-benevole-avantages-limites-conditions-legales",
+  "note": "Tâche new convertie en refresh (anti-cannibalisation : article existant sur le syndic bénévole). H2 procédure renommé « Syndic bénévole, comment faire » avec réponse directe, nouvelle section « Modèle de contrat de syndic bénévole : la trame clause par clause » (contrat type INC, décision Conseil d'État n° 390465), 3 FAQ, meta title/description. Liens entrants ajoutés depuis analyse-documents-immobilier et diagnostic-amiante-plomb-2026."
+}
