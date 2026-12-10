@@ -20,5 +20,8 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "done_at": "2026-12-10",
+  "result_url": "https://score-immo.fr/blogs/villes/prix-immobilier-paris-marche-plancher",
+  "converted_to": "refresh"
 }
