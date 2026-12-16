@@ -25,5 +25,8 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "done_at": "2026-12-16T07:30:00Z",
+  "result_url": "https://score-immo.fr/blogs/guides/syndic-benevole-avantages-limites-conditions-legales",
+  "note": "Tâche new transformée en refresh (anti-cannibalisation) : l'article syndic bénévole existant couvre déjà la requête."
 }
