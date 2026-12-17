@@ -26,5 +26,8 @@
   "site": "score-immo",
   "language": "fr",
   "content_dir": "src/content/articles",
-  "generated": "202611262353"
+  "generated": "202611262353",
+  "done_at": "2026-12-17T07:25:00Z",
+  "result_url": "https://score-immo.fr/blogs/villes/prix-immobilier-lyon-analyse-arrondissement",
+  "note": "Tâche new transformée en refresh (anti-cannibalisation) : l'article prix immobilier Lyon existant couvre déjà la requête ; ajout de l'indice Notaires-Insee du 3e trimestre 2026, d'une comparaison DVF Lyon/Bordeaux et de 3 questions FAQ. Le volet Bordeaux reste porté par /blogs/villes/prix-immobilier-bordeaux-quartiers-tendances (lien entrant ajouté)."
 }
