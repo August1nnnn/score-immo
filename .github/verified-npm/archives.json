@@ -66,8 +66,15 @@
       "version": "8.1.0",
       "url": "https://registry.npmjs.org/tar/-/tar-8.1.0.tgz",
       "integrity": "sha512-0QsCa04wk0hddEWM4hSNMtgewhgvFTW+KzMKJzsSIGO2/snEWyaD9s72p9Is8SXHvbd6sxjInzzT39/yxOWTTw=="
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "from": "7.8.5"
     }
   ],
-  "dependency_tree_sha256": "08e1b5376839955990e003b4aa0133694cb51f4d8d88ca4ed9ea5f1e4481a320",
+  "dependency_tree_sha256": "ec8d3a1c326ded87e8123767a7b3bf47b5d3cfad0b80874f596baf8a11843d3c",
   "accepted_advisories": []
 }
