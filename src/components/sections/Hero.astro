@@ -1,4 +1,7 @@
 ---
+import demo from '@/data/public-demo.json';
+const sample = demo.report;
+const euros = (amount: number) => Math.round(amount).toLocaleString('fr-FR') + ' €';
 import AppStoreLink from '@/components/AppStoreLink.astro';
 // Hero aligne sur l'app, avec un H1 stable pour préserver le LCP et des
 // exemples de portails qui restent animés dans le champ de saisie.
@@ -15,13 +18,13 @@ import { SUPPORTED_PORTAL_HOSTS } from '@/lib/portal-hosts.js';
 
       <!-- Titre stable : le texte principal ne devient pas un nouveau LCP -->
       <h1 class="si-hero-rot">
-        <span class="si-hero-prefix">Un bien vous plaît.</span>
-        <span class="si-hero-word-wrap"><span class="si-hero-word">Regardez <span style="white-space:nowrap;">au-delà</span> de l’annonce.</span></span>
+        <span class="si-hero-prefix">Analysez une annonce</span>
+        <span class="si-hero-word-wrap"><span class="si-hero-word">immobilière avant d’acheter.</span></span>
       </h1>
 
       <!-- Subtitle (copie app) -->
       <p class="si-hero-subtitle si-reveal si-reveal-delay-2" style="max-width:34rem;margin-left:auto;margin-right:auto;">
-        Analysez une annonce immobilière : prix face au marché, DPE, risques et quartier. Score-Immo rassemble les données disponibles pour vous aider à décider.
+        Collez le lien de l’annonce pour comparer le prix au m² aux ventes locales et repérer les points à vérifier avant la visite, du DPE aux risques du quartier.
       </p>
 
       <!-- Champ URL : input full-width + bouton (empile sur mobile comme l'app) -->
@@ -62,7 +65,10 @@ import { SUPPORTED_PORTAL_HOSTS } from '@/lib/portal-hosts.js';
         1 analyse : 2,99 € · 5 analyses : 9,99 € · 10 analyses : 19,99 €
       </p>
 
-      <p style="text-align:center;margin-top:1rem;"><a href="/exemple-rapport" class="si-hero-demo-link">Voir le rapport démo</a></p>
+      <aside class="si-sample" aria-label="Exemple fictif d’analyse de prix">
+        <p><strong>Exemple fictif</strong> · {euros(sample.price)} pour {sample.surface} m², soit {euros(sample.price / sample.surface)}/m². La médiane des {sample.nbComparables} ventes de cet exemple est de {euros(sample.medianLocal)}/m².</p>
+        <a href="/exemple-rapport" class="si-hero-demo-link">Voir le rapport démo</a>
+      </aside>
 
       <div class="si-hero-ios" style="margin-top:1.25rem;">
         <AppStoreLink />
@@ -211,6 +217,8 @@ import { SUPPORTED_PORTAL_HOSTS } from '@/lib/portal-hosts.js';
 
   /* ===== Titre stable ===== */
   .si-hero-rot { margin: 0 0 0.6rem; }
+  .si-sample { max-width:32rem; margin:1.2rem auto 0; font-size:.95rem; line-height:1.55; text-align:center; }
+  .si-sample p { margin:0 0 .45rem; }
   .si-hero-prefix {
     display: block;
     font-family: var(--si-font-heading);

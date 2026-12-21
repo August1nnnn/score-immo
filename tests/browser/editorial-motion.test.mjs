@@ -35,7 +35,7 @@ test('editorial headings stay readable and motion follows scroll reversibly', as
         await page.goto(origin);
         const h1 = page.locator('h1');
         assert.equal(await h1.count(), 1);
-        assert.match(await h1.innerText(), /Un bien vous plaît\./);
+        assert.match(await h1.innerText(), /^Analysez une annonce\s+immobilière avant d’acheter\.$/);
         const headings = page.locator('[data-reading-heading]');
         assert.equal(await headings.count(), 3);
         const text = await headings.first().innerText();
