@@ -52,3 +52,11 @@ finding and must leave deployment blocked until a safe repair is available. The
 normal exact-SHA CI and deployment provenance gates remain in force.
 
 Project dependency audits and lockfile maintenance remain separate checks.
+
+## Build CLI scope
+
+The private build CLI omits classic interactive project generation. The pinned
+npm archive includes promzard 3.0.1 (GHSA-fc4x-77cm-c82f) through init-package-json.
+The bootstrap verifies both versions, removes both packages before execution,
+and replaces the sole import with an explicit error. The final tree digest and
+OSV inventory cover all remaining package versions. The system npm is unchanged.

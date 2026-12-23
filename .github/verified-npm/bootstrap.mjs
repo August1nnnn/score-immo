@@ -15,7 +15,7 @@ import {migrateTar8} from './tar8-migration.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const compromised=new Set(['7dd78d5f4f13459a83dff9abbba62edbaf6f2d102bf257fd712f4d9f2746ed8d','f2edaaff3d9b701fb4d14c9f285f8c0bad90fc3bcc1fa07d47f4718edaba34a5','d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4','86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b']);
-const UPGRADES=['minimatch','glob','path-scurry','@isaacs/nonrecursive-glob-match','tar','semver'];
+const UPGRADES=['minimatch','glob','path-scurry','@isaacs/nonrecursive-glob-match','tar','semver','postcss-selector-parser'];
 const digest=(bytes,algorithm='sha256',encoding='hex')=>createHash(algorithm).update(bytes).digest(encoding);
 
 export function verifyArchive(item,bytes){
@@ -45,6 +45,24 @@ async function writeAtomic(file,content,mode=0o600){
  const temporary=path.join(path.dirname(file),'.verified-write-'+randomUUID());
  try{await fs.writeFile(temporary,content,{mode,flag:'wx'});await fs.rename(temporary,file);}
  finally{await fs.rm(temporary,{force:true});}
+}
+
+// This build-only CLI never scaffolds projects. Eliminate the sole promzard consumer
+// and fail closed at the call site, even when NODE_PATH contains another copy.
+export async function removeProjectGenerator(root){
+ const npm=path.join(root,'node_modules/npm');
+ const command=path.join(npm,'lib/commands/init.js');
+ const source=await fs.readFile(command,'utf8');
+ const original="const initJson = require('init-package-json')";
+ if(source.split(original).length!==2)throw Error('Unexpected npm init entry point');
+ const packages=[['init-package-json','8.2.5'],['promzard','3.0.1']];
+ for(const [name,version] of packages){
+  const pkg=await packageJson(path.join(npm,'node_modules',name));
+  if(pkg.name!==name||pkg.version!==version)throw Error('Unexpected npm init package');
+ }
+ await fs.writeFile(command,source.replace(original,
+  "const initJson = async () => { throw new Error('Project generation is unavailable in the verified build CLI') }"));
+ for(const [name] of packages)await fs.rm(path.join(npm,'node_modules',name),{recursive:true});
 }
 
 export async function dependencyTreeDigest(root){
@@ -98,7 +116,7 @@ async function auditInstalled(root,acceptedAdvisories){
   for(const entry of entries)if(entry.isDirectory()&&entry.name!=='.bin')await walk(path.join(directory,entry.name));
  }
  await walk(path.join(root,'node_modules'));
- if(packages.size!==145)throw Error('Unexpected physical npm dependency inventory');
+ if(packages.size!==143||[...packages.values()].some(q=>['promzard','init-package-json'].includes(q.package.name)))throw Error('Unexpected physical npm dependency inventory');
  const items=[...packages.values()];let controlFound=false;
  const accepted=[];
  for(let i=0;i<items.length;i+=99){
@@ -163,6 +181,7 @@ export async function main(){
     await fs.unlink(file);
    }
    await migrateTar8(stage);
+   await removeProjectGenerator(stage);
    await verifyInstalled(stage,manifest);await fs.writeFile(path.join(stage,'manifest.sha256'),digest(raw)+'\n');await fs.rename(stage,target);
   }finally{await fs.rm(stage,{recursive:true,force:true});}
  }

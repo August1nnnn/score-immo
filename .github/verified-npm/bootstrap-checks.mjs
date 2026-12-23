@@ -58,3 +58,23 @@ test('rejects a bundled upgrade that npm does not resolve',async()=>{
   await assert.rejects(async()=>verifyInstalled(root,{...base,dependency_tree_sha256:await dependencyTreeDigest(root),bundled_upgrades:[{name:'minimatch',version:'11.0.9'}]}),/upgrade is not effective/);
  }finally{await fs.rm(root,{recursive:true,force:true});}
 });
+
+test('build-only CLI removes the project generator and rejects unexpected inputs',async()=>{
+ const {removeProjectGenerator}=await import('./bootstrap.mjs');
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'npm-no-init-'));
+ try{
+  const npm=path.join(root,'node_modules/npm');
+  const file=path.join(npm,'lib/commands/init.js');
+  await fs.mkdir(path.dirname(file),{recursive:true});
+  await fs.writeFile(file,"const initJson = require('init-package-json')\nmodule.exports=initJson");
+  for(const [name,version] of [['init-package-json','8.2.5'],['promzard','3.0.1']]){
+   const dir=path.join(npm,'node_modules',name);
+   await fs.mkdir(dir,{recursive:true});
+   await fs.writeFile(path.join(dir,'package.json'),JSON.stringify({name,version}));
+  }
+  await removeProjectGenerator(root);
+  assert.deepEqual(await fs.readdir(path.join(npm,'node_modules')),[]);
+  await assert.rejects((await import(file)).default(),/unavailable/);
+  await assert.rejects(removeProjectGenerator(root),/Unexpected npm init entry point/);
+ }finally{await fs.rm(root,{recursive:true,force:true});}
+});

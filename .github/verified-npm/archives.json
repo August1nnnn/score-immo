@@ -73,8 +73,15 @@
       "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
       "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "from": "7.8.5"
+    },
+    {
+      "name": "postcss-selector-parser",
+      "version": "7.1.8",
+      "url": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.8.tgz",
+      "integrity": "sha512-4CrD1SdKVx3bWOXG6Mh5YI9s/NTEgMq4T+O0T4wj2JqGhxbi8BAPc8BJYDVrVOqXBbWGX7YMO3f3ldOSscdCew==",
+      "from": "7.1.6"
     }
   ],
-  "dependency_tree_sha256": "ec8d3a1c326ded87e8123767a7b3bf47b5d3cfad0b80874f596baf8a11843d3c",
+  "dependency_tree_sha256": "d12ccf9d0a3511b9dac9e68dc2dc7e4018cd90aa7c766ac3c2bc87715f565ba7",
   "accepted_advisories": []
 }
