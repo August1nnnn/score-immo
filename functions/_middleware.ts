@@ -6,6 +6,7 @@
 //   3. Keep crawler directives consistent on 404 responses.
 //   4. Inject CSP security header.
 
+import { recordHumanView } from "./_edge-audience.js";
 import { verifyOpenAIBot } from "./_oai-verify";
 import { bpeAssetPolicy } from "./_bpe-policy.js";
 import { getSupabaseSecretKey, supabaseHeaders } from "./_supabase.js";
@@ -100,6 +101,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   });
 
   const response = await context.next();
+  recordHumanView(context, response, "score-immo", BOT_RE);
 
   // (2) Bot crawl logger (no-op for assets/non-HTML/non-bot/no-env-vars)
   logBotIfRelevant(context.request, response, context.env, context.waitUntil);
