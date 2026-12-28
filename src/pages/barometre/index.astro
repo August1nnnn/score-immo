@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AnalyzerBox from '@/components/AnalyzerBox.astro';
 import FAQ from '@/components/FAQ.astro';
 import { getCollection } from 'astro:content';
-import { slugifyRegion, REGION_MIN } from '@/lib/regions';
+import { groupByRegion, slugifyRegion, REGION_MIN } from '@/lib/regions';
 import {
   aggregateEdition,
   groupByEdition,
@@ -26,6 +26,14 @@ const editions = groupByEdition(all);
 const latestEdition = selectLatestEdition(all);
 const current = latestEdition.fiches;
 const archiveEditions = editions.slice(1);
+const regionalArchives = [...groupByRegion(all)].flatMap(([name, fiches]) => {
+  const edition = groupByEdition(fiches).find(({ fiches }) => fiches.length >= REGION_MIN);
+  if (!edition || (edition.month === latestEdition.month && edition.methodology === latestEdition.methodology)) return [];
+  const label = new Date(`${edition.month}-01T12:00:00Z`).toLocaleDateString('fr-FR', {
+    month: 'long', year: 'numeric', timeZone: 'Europe/Paris',
+  });
+  return [{ name, label, month: edition.month, count: edition.fiches.length }];
+}).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 const stats = aggregateEdition(current);
 const insights = buildEditionInsights(current);
 const editionExport = buildEditionExport(current, SITE_URL);
@@ -645,6 +653,24 @@ const jsonLd: any[] = [
         </div>
       </section>
 
+      {regionalArchives.length > 0 && (
+        <section class="bar-section" aria-labelledby="bar-regional-archive-title">
+          <div class="bar-section-heading">
+            <p class="bar-overline">Éditions régionales antérieures</p>
+            <h2 id="bar-regional-archive-title">Retrouver les annonces analysées dans sa région</h2>
+            <p>Pour chaque région, voici le dernier échantillon de {REGION_MIN} annonces ou plus analysées le même mois avec la même méthode, lorsque ce relevé précède l’édition nationale. Ces exemples datés ne donnent pas le prix du marché actuel.</p>
+          </div>
+          <ul class="bar-region-list">
+            {regionalArchives.map(({ name, label, month, count }) => (
+              <li>
+                <a href={`/barometre/region/${slugifyRegion(name)}`}>{name}</a>
+                <span class="bar-archive-date"><time datetime={month}>{label}</time> · {count} annonces</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {archiveEditions.length > 0 && (
         <section class="bar-section bar-archives" aria-labelledby="bar-archives-title">
           <div class="bar-section-heading">
@@ -1022,6 +1048,7 @@ const jsonLd: any[] = [
   .bar-region-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
   .bar-region-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #e2e8f0; color: #334155; }
   .bar-region-list li > a, .bar-region-list li > span { display: flex; min-height: 44px; align-items: center; padding: 0.35rem 0; }
+  .bar-region-list li > .bar-archive-date { display: block; text-align: right; font-size: .88rem; }
   .bar-region-list a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
   .bar-region-list a:hover { text-decoration: underline; }
   .bar-region-list strong { display: grid; min-width: 1.75rem; height: 1.75rem; place-items: center; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 0.78rem; }

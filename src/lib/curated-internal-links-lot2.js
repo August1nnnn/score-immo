@@ -122,7 +122,7 @@ export const LOT_2_LINKS = [
     from: "guides/dpe-collectif-copropriete-impact-achat",
     href: "/blogs/guides/fiabilite-dpe-collectif-appartement",
     anchorText: "fiabilité du DPE collectif d'un appartement",
-    needle: "<p>Instauré par la loi Climat et Résilience, le DPE collectif évalue la performance énergétique de l'ensemble du bâtiment (parties communes, chauffage collectif, isolation, ventilation) et lui attribue une étiquette énergie et climat. Il complète, sans le remplacer, le DPE individuel de chaque lot exigé à la vente. Pour comprendre les classes, voyez notre <a href=\"/blogs/guides/dpe-comprendre-classes-energetiques\">guide de la grille DPE</a>.</p>",
+    needle: "<p>Le syndic tient le DPE collectif à la disposition des copropriétaires. Demandez au vendeur la version complète. Consultez le <a href=\"/blogs/guides/dpe-comprendre-classes-energetiques\">guide de la grille DPE</a> pour interpréter les indicateurs du bâtiment.</p>",
     insertion: "\n\n<p>Avant d'utiliser cette étiquette pour décider, examinez aussi la <a href=\"/blogs/guides/fiabilite-dpe-collectif-appartement\">fiabilité du DPE collectif d'un appartement</a>.</p>",
   },
   {
