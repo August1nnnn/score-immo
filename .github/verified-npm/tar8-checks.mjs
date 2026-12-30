@@ -54,7 +54,7 @@ const project=async(name)=>{
  await fs.writeFile(path.join(dir,'package-lock.json'),JSON.stringify({name:pkg.name,version:pkg.version,lockfileVersion:3,requires:true,packages:{'':pkg,'node_modules/@verified/fixture':{version:'1.0.0',resolved:`http://127.0.0.1:${port}/fixture.tgz`,integrity,hasInstallScript:true,bin:{'verified-fixture':'cli.js'}}}}));return dir;
 };
 test.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await fs.rm(temporary,{recursive:true,force:true});});
-test('loads the locked official tar8.1.0',()=>assert.equal(require('tar/package.json').version,'8.1.0'));
+test('loads the locked official tar8.2.3',()=>assert.equal(require('tar/package.json').version,'8.2.3'));
 test('npm ci extracts a scoped locked package, preserves bins, skips lifecycle and lock changes',async()=>{
  const dir=await project('install');const before=await fs.readFile(path.join(dir,'package-lock.json'));
  await command(['ci','--ignore-scripts','--no-audit','--no-fund'],dir);
