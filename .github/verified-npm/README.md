@@ -12,7 +12,7 @@ npm11.21.1 bundles tar7.5.22, affected by
 other tar7 advisories. Official npm12.2.3 still declares tar7. A direct replacement
 with tar8 breaks npm's stream consumers.
 
-The official tar8.1.0 archive is locked in `archives.json`. The seven npm/pacote,
+The official tar8.2.3 archive is locked in `archives.json`. The seven npm/pacote,
 libnpmdiff and node-gyp consumers are migrated to
 [tar8's documented API](https://github.com/isaacs/node-tar#readme) by
 `tar8-migration.mjs`: file extraction, `Readable.fromWeb`, sync listing and
