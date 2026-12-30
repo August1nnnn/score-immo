@@ -191,9 +191,9 @@ export const LOT_2_LINKS = [
   {
     from: "guides/investissement-locatif-rentabilite-fiscalite-villes",
     href: "/blogs/guides/viager-fonctionnement-bon-plan-2026",
-    anchorText: "fonctionnement du viager en 2026",
+    anchorText: "fonctionnement du viager en 2027",
     needle: "<h3>SCI : structure patrimoniale</h3>",
-    insertion: "\n<p>Pour comparer une autre forme d'acquisition patrimoniale, étudiez le <a href=\"/blogs/guides/viager-fonctionnement-bon-plan-2026\">fonctionnement du viager en 2026</a> et ses risques propres.</p>",
+    insertion: "\n<p>Pour comparer une autre forme d'acquisition patrimoniale, étudiez le <a href=\"/blogs/guides/viager-fonctionnement-bon-plan-2026\">fonctionnement du viager en 2027</a> et ses risques propres.</p>",
   },
   {
     from: "guides/garantie-decennale-immobilier-couverture-recours-dedales",

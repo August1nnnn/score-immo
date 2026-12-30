@@ -93,10 +93,10 @@ test("the procedural guide keeps its recent search signal and loses fabricated r
 
   assert.equal(procedure.id, "749407600965");
   assert.equal(procedure.handle, "negocier-prix-bien-immobilier-guide-complet");
-  assert.equal(procedure.title, "Négocier le prix d'un bien immobilier : méthode 2026");
+  assert.equal(procedure.title, "Négocier le prix d'un bien immobilier : méthode 2027");
   assert.equal(
     procedure.meta_title,
-    "Négocier un prix immobilier en 2026 : méthode et arguments",
+    "Négocier un prix immobilier en 2027 : méthode et arguments",
   );
   assert.equal(
     procedure.meta_description,
