@@ -42,9 +42,9 @@
     {
       "name": "glob",
       "from": "13.0.6",
-      "version": "14.0.6",
-      "url": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
-      "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw=="
+      "version": "14.0.9",
+      "url": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
+      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw=="
     },
     {
       "name": "path-scurry",
@@ -89,6 +89,6 @@
       "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=="
     }
   ],
-  "dependency_tree_sha256": "494bca2b73dd16c0c3513526b3d6122c65179b26d16218fdca2668a6e2a87387",
+  "dependency_tree_sha256": "181b037dfc71f6122c51607f4bc6c666aa79bb5451a7b8b45f68d1599e5bf4e1",
   "accepted_advisories": []
 }
