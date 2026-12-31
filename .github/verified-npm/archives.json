@@ -42,16 +42,16 @@
     {
       "name": "glob",
       "from": "13.0.6",
-      "version": "14.0.9",
-      "url": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
-      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw=="
+      "version": "15.0.20",
+      "url": "https://registry.npmjs.org/glob/-/glob-15.0.20.tgz",
+      "integrity": "sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ=="
     },
     {
       "name": "path-scurry",
       "from": "2.0.2",
-      "version": "3.0.0",
-      "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
-      "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg=="
+      "version": "4.1.8",
+      "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
+      "integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q=="
     },
     {
       "name": "@isaacs/nonrecursive-glob-match",
@@ -89,6 +89,6 @@
       "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=="
     }
   ],
-  "dependency_tree_sha256": "181b037dfc71f6122c51607f4bc6c666aa79bb5451a7b8b45f68d1599e5bf4e1",
+  "dependency_tree_sha256": "e087f74d0606c99ad42bf651c92f9314bc6c54641c80fc5b0e3068b606b1c1f8",
   "accepted_advisories": []
 }
